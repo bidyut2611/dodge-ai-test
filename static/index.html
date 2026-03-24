@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP O2C Context Graph | Dodge AI</title>
+    <meta name="description" content="Interactive graph-based query system for SAP Order-to-Cash data with AI-powered natural language interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-icon">⬡</div>
+                <h1>SAP O2C Context Graph</h1>
+                <span class="badge">AI-Powered</span>
+            </div>
+            <div class="header-right">
+                <div class="stats" id="graph-stats">
+                    <span class="stat"><span class="stat-num" id="stat-nodes">0</span> nodes</span>
+                    <span class="stat-divider">·</span>
+                    <span class="stat"><span class="stat-num" id="stat-edges">0</span> edges</span>
+                </div>
+                <button class="btn-icon" id="btn-reset-graph" title="Reset Graph View">⟲</button>
+                <button class="btn-icon" id="btn-fullscreen" title="Toggle Fullscreen Graph">⛶</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Graph Panel -->
+            <div class="graph-panel" id="graph-panel">
+                <div class="graph-toolbar">
+                    <div class="legend" id="legend"></div>
+                    <div class="graph-controls">
+                        <button class="btn-sm" id="btn-zoom-in" title="Zoom In">+</button>
+                        <button class="btn-sm" id="btn-zoom-out" title="Zoom Out">−</button>
+                        <button class="btn-sm" id="btn-fit" title="Fit to View">⊡</button>
+                    </div>
+                </div>
+                <div class="graph-container" id="graph-container">
+                    <svg id="graph-svg"></svg>
+                </div>
+                <!-- Node detail panel -->
+                <div class="node-detail-panel" id="node-detail-panel">
+                    <div class="detail-header">
+                        <h3 id="detail-title">Node Details</h3>
+                        <button class="btn-close" id="btn-close-detail">×</button>
+                    </div>
+                    <div class="detail-body" id="detail-body"></div>
+                    <div class="detail-actions">
+                        <button class="btn-action" id="btn-expand-node">Expand Connections</button>
+                        <button class="btn-action" id="btn-trace-flow">Trace Flow</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="chat-panel" id="chat-panel">
+                <div class="chat-header">
+                    <h2>💬 Ask about your data</h2>
+                    <button class="btn-icon btn-sm" id="btn-clear-chat" title="Clear Chat">🗑</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hi! I'm your SAP Order-to-Cash data analyst. Ask me anything about your sales orders, deliveries, billing documents, payments, products, or customers.</p>
+                            <div class="suggested-queries">
+                                <p class="suggested-label">Try asking:</p>
+                                <button class="suggested-query" data-query="Which products are associated with the highest number of billing documents?">📊 Top products by billing documents</button>
+                                <button class="suggested-query" data-query="Trace the full flow of billing document 90504248">🔍 Trace a billing document flow</button>
+                                <button class="suggested-query" data-query="Identify sales orders that have been delivered but not billed">⚠️ Incomplete order flows</button>
+                                <button class="suggested-query" data-query="What is the total sales amount per customer?">💰 Sales per customer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <div class="chat-input-wrap">
+                        <textarea id="chat-input" placeholder="Ask a question about your SAP data..." rows="1"></textarea>
+                        <button class="btn-send" id="btn-send" title="Send">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
